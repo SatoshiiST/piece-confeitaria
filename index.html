@@ -5,19 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Piece Confeitaria | Doces artesanais na Vila Pauliceia</title>
   <meta name="description" content="Conheça a Piece Confeitaria, na Zona Norte de São Paulo. Explore bolos, cookies, brownies e mais, peça pela Takeat ou venha tomar um café.">
-  <meta name="theme-color" content="#243e52">
+  <meta name="theme-color" content="#d8e8f4">
   <meta property="og:title" content="Piece Confeitaria | Um pedaço do céu">
   <meta property="og:description" content="Doces artesanais e café na Vila Pauliceia, São Paulo.">
   <meta property="og:image" content="assets/hero-doceria.webp">
   <link rel="icon" type="image/jpeg" href="assets/perfil.jpg">
   <link rel="preload" as="image" href="assets/hero-doceria.webp">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="experiment.css">
   <script src="menu-data.js" defer></script>
-  <script src="app.js" defer></script>
+  <script type="module" src="app.js"></script>
+  <script>
+    if (location.protocol === "file:") {
+      document.addEventListener("DOMContentLoaded", () => {
+        if (document.documentElement.hasAttribute("data-piece-ready")) return;
+        const app = document.createElement("script");
+        app.src = "app.js";
+        document.head.append(app);
+      }, { once: true });
+    }
+  </script>
 </head>
 <body id="inicio">
+  <div class="scroll-progress" aria-hidden="true" hidden></div>
+  <svg class="icon-symbols" aria-hidden="true" focusable="false">
+    <symbol id="icon-instagram" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="5"/>
+      <circle cx="12" cy="12" r="4"/>
+      <circle cx="17.4" cy="6.7" r="1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="icon-shopping-bag" viewBox="0 0 24 24">
+      <path d="M5 8h14l1 11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2L5 8Z"/>
+      <path d="M9 10V6a3 3 0 0 1 6 0v4"/>
+    </symbol>
+  </svg>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <header class="site-header">
+    <header class="site-header poster-header">
       <div class="frame header-inner">
         <a class="brand" href="#inicio" aria-label="Piece Confeitaria, início">
           <img src="assets/perfil.jpg" width="48" height="48" alt="">
@@ -25,31 +48,72 @@
         </a>
         <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
         <nav id="nav" class="nav" aria-label="Navegação principal">
+          <a href="#inicio">Início</a>
           <a href="#cardapio">Cardápio</a>
-          <a href="#sobre">A Piece</a>
-          <a href="#avaliacoes">Avaliações</a>
-          <a href="#visite">Visite</a>
+          <a href="#sobre">Sobre nós</a>
+          <a href="#visite">Contato</a>
         </nav>
-        <a class="button header-order" href="https://pedido.takeat.app/piece" target="_blank" rel="noopener">Fazer pedido</a>
+        <div class="poster-header-actions">
+          <a class="poster-search" href="#cardapio" data-find-menu aria-label="Buscar no cardápio"><span class="search-icon" aria-hidden="true"></span></a>
+          <a class="button button-sweep icon-link" href="https://pedido.takeat.app/piece" target="_blank" rel="noopener" aria-label="Fazer pedido">
+            <svg class="link-icon" aria-hidden="true" focusable="false"><use href="#icon-shopping-bag"/></svg>
+            <span class="button-label">Fazer pedido</span>
+          </a>
+        </div>
       </div>
     </header>
     <main id="conteudo">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="frame hero-frame">
-          <div class="hero-copy">
-            <p class="kicker hero-kicker">Confeitaria artesanal</p>
-            <h1 id="hero-title">Um pedaço<br><em>do céu.</em></h1>
-            <p class="hero-intro">Doces artesanais, bolos para celebrar e um café para acompanhar. Tudo aqui na Zona Norte de São Paulo.</p>
-            <div class="actions">
-              <a class="button button-light" href="#cardapio">Ver cardápio</a>
-              <a class="button" href="https://pedido.takeat.app/piece" target="_blank" rel="noopener">Pedir online</a>
+      <section class="poster" aria-labelledby="hero-title">
+        <div class="poster-background" aria-hidden="true">
+          <img src="assets/hero-doceria.webp" width="765" height="1020" fetchpriority="high" alt="">
+        </div>
+        <div class="frame poster-inner">
+          <div class="poster-stage">
+            <h1 class="poster-type" id="hero-title">
+              <img class="poster-mobile-icon" src="assets/perfil.jpg" width="64" height="64" alt="">
+              <span class="poster-name"><span>Piece</span></span>
+              <span class="poster-subname"><span>Confeitaria</span></span>
+            </h1>
+            <figure class="poster-cake">
+              <picture>
+                <source media="(max-width: 767px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                <img src="assets/bolo-frutas-recorte.png" width="1617" height="973" fetchpriority="high" alt="Fatia de bolo de frutas vermelhas da Piece, com cobertura branca">
+              </picture>
+            </figure>
+          </div>
+          <div class="poster-copy">
+            <p class="poster-tagline">Um pedaço do céu.</p>
+            <p class="poster-intro">Doces artesanais, bolos para celebrar e um café para acompanhar. Tudo aqui na Zona Norte de São Paulo.</p>
+            <div class="poster-actions">
+              <a class="button button-sweep button-light" href="#cardapio"><span class="button-label">Cardápio</span></a>
+              <a class="button button-sweep icon-link" href="https://pedido.takeat.app/piece" target="_blank" rel="noopener">
+                <svg class="link-icon" aria-hidden="true" focusable="false"><use href="#icon-shopping-bag"/></svg>
+                <span class="button-label">Pedir agora</span>
+              </a>
             </div>
           </div>
+          <a class="poster-rating" href="#avaliacoes" aria-label="4,7 de 5, 536 avaliações no Google">
+            <span class="poster-reviewers" aria-hidden="true"><span>BK</span><span>CC</span><span>★</span></span>
+            <span><strong data-rating="4.7">4,7 de 5</strong><small>536 avaliações no Google</small></span>
+          </a>
+          <div class="poster-dock" aria-label="Destaques do cardápio">
+            <a class="poster-product" href="https://pedido.takeat.app/piece?produto=3312259" target="_blank" rel="noopener">
+              <span class="poster-product-photo"><img src="assets/produto-3312259.webp" width="96" height="96" alt=""></span>
+              <div><strong>Bolo Nuvem</strong><span>Massa de chocolate, brigadeiro cremoso e cobertura de creme nuvem.</span></div>
+              <span class="poster-product-order" aria-hidden="true">
+                <svg class="link-icon" focusable="false"><use href="#icon-shopping-bag"/></svg>
+              </span>
+            </a>
+            <a class="poster-product" href="https://pedido.takeat.app/piece?produto=2962381" target="_blank" rel="noopener">
+              <span class="poster-product-photo"><img src="assets/bolo-gelado-limao.jpg" width="96" height="96" alt=""></span>
+              <div><strong>Bolo Gelado de Limão</strong><span>Massa branca, creme de limão siciliano e geleia de frutas vermelhas.</span></div>
+              <span class="poster-product-order" aria-hidden="true">
+                <svg class="link-icon" focusable="false"><use href="#icon-shopping-bag"/></svg>
+              </span>
+            </a>
+            <a class="poster-scroll" href="#cardapio"><span aria-hidden="true"></span>Ver mais sabores</a>
+          </div>
         </div>
-        <figure class="hero-photo">
-          <img src="assets/hero-doceria.webp" width="765" height="1020" fetchpriority="high" alt="Fachada azul da Piece Confeitaria, com letreiro iluminado e um fio de lâmpadas pendentes">
-          <figcaption>Vila Pauliceia <span aria-hidden="true">·</span> São Paulo</figcaption>
-        </figure>
       </section>
       <div class="ribbon">
         <ul class="frame specialties" aria-label="Especialidades da casa">
@@ -79,10 +143,20 @@
         <p class="sr-only" id="menu-status" role="status"></p>
         <div class="menu-grid" id="menu-grid"></div>
         <div class="menu-end">
-          <button type="button" class="button" id="menu-more" hidden>Mostrar mais itens</button>
-          <a class="menu-source" href="https://pedido.takeat.app/piece" target="_blank" rel="noopener">Abrir cardápio na Takeat</a>
+          <button type="button" class="button button-sweep" id="menu-more" hidden><span class="button-label">Mostrar mais itens</span></button>
+          <a class="menu-source icon-link" href="https://pedido.takeat.app/piece" target="_blank" rel="noopener">
+            <svg class="link-icon" aria-hidden="true" focusable="false"><use href="#icon-shopping-bag"/></svg>
+            Abrir cardápio na Takeat
+          </a>
         </div>
-        <noscript><p>Consulte os produtos e a disponibilidade no <a href="https://pedido.takeat.app/piece">cardápio oficial da Piece</a>.</p></noscript>
+        <noscript>
+          <p>Consulte os produtos e a disponibilidade no
+            <a class="menu-source icon-link" href="https://pedido.takeat.app/piece">
+              <svg class="link-icon" aria-hidden="true" focusable="false"><use href="#icon-shopping-bag"/></svg>
+              cardápio oficial da Piece
+            </a>.
+          </p>
+        </noscript>
       </section>
 
       <section class="story section" id="sobre" aria-labelledby="story-title">
@@ -93,37 +167,63 @@
             <p>Na Av. Águas de São Pedro, na Vila Pauliceia, a Piece é uma confeitaria de bairro para tomar um café com calma, escolher uma fatia de bolo ou levar um brownie para casa. Nas avaliações do Google, visitantes elogiam o ambiente acolhedor e destacam o cookie de chocolate, o bolo de pistache e a surpresa de uva.</p>
             <p>Para aniversários e outras comemorações, a casa prepara bolos personalizados, incluindo bolos em formato de número, e sobremesas para compartilhar. No Instagram, a Piece mostra as criações da confeitaria e divulga o reconhecimento de melhor confeitaria da Zona Norte no <a href="https://guiazn.net/docerias-premiadas-na-zn/" target="_blank" rel="noopener">GuiaZN Awards 2024</a>.</p>
             <p>A loja recebe visitas todos os dias, das 11h às 22h. Para pedir em casa, o cardápio online reúne doces, salgados e cafés disponíveis para entrega.</p>
-            <a class="button" href="https://www.instagram.com/piececonfeitaria/" target="_blank" rel="noopener">Acompanhar no Instagram</a>
+            <a class="button button-sweep icon-link" href="https://www.instagram.com/piececonfeitaria/" target="_blank" rel="noopener">
+              <svg class="link-icon" aria-hidden="true" focusable="false"><use href="#icon-instagram"/></svg>
+              <span class="button-label">Acompanhar no Instagram</span>
+            </a>
           </div>
           <figure class="story-image">
-            <img src="assets/capa-piece.webp" width="992" height="558" loading="lazy" decoding="async" alt="Cookies recheados, morango cravejado e cheesecake de frutas vermelhas da Piece">
+            <img src="assets/capa_hero_doceria.webp" width="992" height="558" loading="lazy" decoding="async" alt="Cookies recheados, morango cravejado e cheesecake de frutas vermelhas da Piece">
           </figure>
         </div>
       </section>
 
-      <section class="section reviews frame" id="avaliacoes" aria-labelledby="reviews-title">
-        <div class="section-heading centered">
-          <p class="kicker">Avaliações</p>
-          <h2 id="reviews-title">Quem já provou</h2>
-          <div class="score">
-            <span class="stars" aria-hidden="true">★★★★★</span>
-            <strong>4,7 de 5</strong>
-            <small>536 avaliações no Google</small>
+      <section class="section reviews" id="avaliacoes" aria-labelledby="reviews-title">
+        <div class="frame reviews-inner">
+          <div class="section-heading centered">
+            <p class="kicker">Avaliações</p>
+            <h2 id="reviews-title">Quem já provou</h2>
+            <div class="score">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <strong>4,7 de 5</strong>
+              <small>536 avaliações no Google</small>
+            </div>
           </div>
+          <p class="review-swipe">Deslize para ver mais avaliações</p>
+          <div class="review-grid" role="region" aria-label="Avaliações de clientes" tabindex="0">
+            <figure class="review-card">
+              <span class="stars" aria-label="5 estrelas">★★★★★</span>
+              <blockquote>“Uma sobremesa de muita qualidade!”</blockquote>
+              <figcaption>Bianca Kurebayashi · Google</figcaption>
+            </figure>
+            <figure class="review-card">
+              <span class="stars" aria-label="5 estrelas">★★★★★</span>
+              <blockquote>“O cookie de chocolate estava incrível”</blockquote>
+              <figcaption>Carolina Calixto · Google</figcaption>
+            </figure>
+            <figure class="review-card">
+              <span class="stars" aria-label="5 estrelas">★★★★★</span>
+              <blockquote>“O red velvet é o grande destaque”</blockquote>
+              <figcaption>William Angelo · Google</figcaption>
+            </figure>
+            <figure class="review-card">
+              <span class="stars" aria-label="5 estrelas">★★★★★</span>
+              <blockquote>“Pedimos via delivery e chegou bem rápido.”</blockquote>
+              <figcaption>Kadú Módolo · Google</figcaption>
+            </figure>
+            <figure class="review-card">
+              <span class="stars" aria-label="5 estrelas">★★★★★</span>
+              <blockquote>“atendimento é sempre muito atencioso e gentil”</blockquote>
+              <figcaption>Aline Araujo · Google</figcaption>
+            </figure>
+            <figure class="review-card">
+              <span class="stars" aria-label="5 estrelas">★★★★★</span>
+              <blockquote>“Vale a pena conhecer.”</blockquote>
+              <figcaption>Jacqueline Ribeiro · Google</figcaption>
+            </figure>
+          </div>
+          <a class="button button-sweep" href="https://www.google.com/maps/place/Piece+Confeitaria/@-23.4875896,-46.6116177,17z/data=!4m8!3m7!1s0x94cef7e117c3600d:0x74b3bc2c461edc02!8m2!3d-23.4875896!4d-46.6116177!9m1!1b1!16s%2Fg%2F11qb4_s3_x?hl=pt-BR" target="_blank" rel="noopener"><span class="button-label">Ler avaliações no Google</span></a>
         </div>
-        <div class="review-grid">
-          <figure class="review-card">
-            <span class="stars" aria-label="5 estrelas">★★★★★</span>
-            <blockquote>“Uma sobremesa de muita qualidade!”</blockquote>
-            <figcaption>Bianca Kurebayashi · Google</figcaption>
-          </figure>
-          <figure class="review-card">
-            <span class="stars" aria-label="5 estrelas">★★★★★</span>
-            <blockquote>“O cookie de chocolate estava incrível”</blockquote>
-            <figcaption>Carolina Calixto · Google</figcaption>
-          </figure>
-        </div>
-        <a class="button" href="https://www.google.com/maps/place/Piece+Confeitaria/@-23.4875896,-46.6116177,17z/data=!4m8!3m7!1s0x94cef7e117c3600d:0x74b3bc2c461edc02!8m2!3d-23.4875896!4d-46.6116177!9m1!1b1!16s%2Fg%2F11qb4_s3_x?hl=pt-BR" target="_blank" rel="noopener">Ler avaliações no Google</a>
       </section>
 
       <section class="visit section" id="visite" aria-labelledby="visit-title">
@@ -136,10 +236,16 @@
             <dl class="hours">
               <div><dt>Todos os dias</dt><dd>11h às 22h</dd></div>
             </dl>
-            <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Piece%20Confeitaria%2C%20Av.%20%C3%81guas%20de%20S%C3%A3o%20Pedro%2C%20552&amp;destination_place_id=ChIJDWDDF-H3zpQRAtweRiy8s3Q" target="_blank" rel="noopener">Como chegar</a>
+            <a class="button button-sweep" href="https://www.google.com/maps/dir/?api=1&amp;destination=Piece%20Confeitaria%2C%20Av.%20%C3%81guas%20de%20S%C3%A3o%20Pedro%2C%20552&amp;destination_place_id=ChIJDWDDF-H3zpQRAtweRiy8s3Q" target="_blank" rel="noopener"><span class="button-label">Como chegar</span></a>
           </div>
-          <div class="map-wrap">
-            <iframe title="Localização da Piece Confeitaria no Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Piece%20Confeitaria%2C%20Av.%20%C3%81guas%20de%20S%C3%A3o%20Pedro%2C%20552%2C%20S%C3%A3o%20Paulo&t=&z=16&output=embed" allowfullscreen></iframe>
+          <div class="visit-media">
+            <figure class="visit-facade">
+              <img src="assets/hero-doceria.webp" width="765" height="1020" loading="lazy" decoding="async" alt="Fachada azul da Piece Confeitaria, com letreiro iluminado e um fio de lâmpadas pendentes">
+              <figcaption>Vila Pauliceia <span aria-hidden="true">·</span> São Paulo</figcaption>
+            </figure>
+            <div class="map-wrap">
+              <iframe title="Localização da Piece Confeitaria no Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Piece%20Confeitaria%2C%20Av.%20%C3%81guas%20de%20S%C3%A3o%20Pedro%2C%20552%2C%20S%C3%A3o%20Paulo&t=&z=16&output=embed" allowfullscreen></iframe>
+            </div>
           </div>
         </div>
       </section>
@@ -153,8 +259,14 @@
       </a>
       <p>Vila Pauliceia, São Paulo</p>
       <div class="footer-links">
-        <a href="https://www.instagram.com/piececonfeitaria/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://pedido.takeat.app/piece" target="_blank" rel="noopener">Pedidos</a>
+        <a class="icon-link" href="https://www.instagram.com/piececonfeitaria/" target="_blank" rel="noopener">
+          <svg class="link-icon" aria-hidden="true" focusable="false"><use href="#icon-instagram"/></svg>
+          Instagram
+        </a>
+        <a class="icon-link" href="https://pedido.takeat.app/piece" target="_blank" rel="noopener">
+          <svg class="link-icon" aria-hidden="true" focusable="false"><use href="#icon-shopping-bag"/></svg>
+          Pedidos
+        </a>
       </div>
     </div>
   </footer>
